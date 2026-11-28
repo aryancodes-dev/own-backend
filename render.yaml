@@ -1,0 +1,18 @@
+# Render deploy — free Web Service (one click, no code changes needed).
+# In Render: New + → Web Service → connect your GitHub repo → Render reads
+# this file and does the rest. Set JWT_SECRET in Render > Environment.
+services:
+  - type: web
+    name: aryan-own-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEV_OTP_VISIBLE
+        value: "false"
+      - key: DB_PATH
+        value: /tmp/app.db
+      # JWT_SECRET: set it by hand in Render > Environment (never in this file)

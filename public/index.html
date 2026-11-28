@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aryan's Own Backend — Status</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="badge">&#10022; OWN BACKEND &middot; NO SUPABASE &middot; NO PAID SERVICE</div>
+      <h1>Aryan&rsquo;s <span>Own Backend</span></h1>
+      <p class="sub">One small server for all 7 apps — login, history &amp; data, synced for every user.</p>
+
+      <div class="status-card" id="statusCard">
+        <span class="pulse" id="pulseDot"></span>
+        <div>
+          <strong id="statusText">Checking server&hellip;</strong>
+          <small id="statusSub">Talking to /api/health</small>
+        </div>
+        <button id="refreshBtn" type="button">&#8635; Refresh</button>
+      </div>
+    </header>
+
+    <section>
+      <h2>The 7 Apps</h2>
+      <div class="grid" id="appsGrid"><!-- filled by app.js --></div>
+    </section>
+
+    <section>
+      <h2>API Endpoints</h2>
+      <div class="endpoints" id="endpoints"><!-- filled by app.js --></div>
+    </section>
+
+    <section class="howto">
+      <h2>Connect an app to this backend</h2>
+      <ol>
+        <li>Deploy this folder on Render (free) — see <code>README.md</code>.</li>
+        <li>Copy your Render URL, e.g. <code>https://aryan-backend.onrender.com</code></li>
+        <li>In the app, open <strong>Settings &rarr; Developer Only</strong> and paste it as the <strong>API Base URL</strong>.</li>
+        <li>Sign up once inside the app — the same login works in all 7 apps.</li>
+      </ol>
+      <p class="note">Free Render sleeps after ~15 minutes of no use — the first request after that takes about 30–60 seconds to wake up. That is normal.</p>
+    </section>
+
+    <footer>
+      <p>Made with ❤ by <strong>Aryan Kumar Shah</strong> — Aspiring Software Developer</p>
+      <p class="tiny">Node.js + Express + SQLite &middot; JWT auth &middot; bcrypt passwords &middot; One login, 7 apps</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
